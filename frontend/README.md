@@ -1,32 +1,114 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# TherapistFlow
 
-Currently, two official plugins are available:
+TherapistFlow is a web application designed to help therapists manage their workload and monitor their well-being. The application aims to reduce therapist burnout through workload tracking, surveys, and personalized recommendations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technology Stack
 
-## React Compiler
+- Frontend: React, TypeScript, Vite
+- Backend: Python, FastAPI
+- Database: SQLite
+- Version Control: GitHub
+- Continuous Integration: GitHub Actions
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Prerequisites
 
-## Expanding the Oxlint configuration
+Before running the application, make sure the following are installed:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- Python 3.12
+- Node.js and npm
+- Git
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/gracious-jpg/CS-054-Senior-Project-Therapist-Flow.git
+cd CS-054-Senior-Project-Therapist-Flow
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Running the Backend
+
+From the root directory, install the Python dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Start the backend:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+The backend will be available at:
+
+http://localhost:8000
+
+The API documentation can be accessed at:
+
+http://localhost:8000/docs
+
+### Running the Frontend
+
+Open a separate terminal from the root directory:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend will be available at:
+
+http://localhost:5173
+
+Both the frontend and backend must be running at the same time.
+
+For macOS users, use `python3` instead of `python` if necessary.
+
+## Testing
+
+To run the backend tests, use the following command from the root directory:
+
+```bash
+python -m pytest
+```
+
+To verify that the frontend builds successfully:
+
+```bash
+cd frontend
+npm run build
+```
+
+## Deployment
+
+TherapistFlow currently runs in a local development environment. Production deployment has not yet been completed.
+
+The planned production environment consists of:
+
+- Netlify for the frontend
+- Oracle Cloud for the backend and SQLite database
+
+## Rollback Plan
+
+Changes should be tested locally before merging into the main branch. If a merged change causes issues, the affected commit can be reverted through a pull request to restore the previous working version.
+
+## Documentation
+
+- [Requirements](docs/requirements.md)
+- [Technical Design](docs/design.md)
+- [Risk Register](docs/risks.md)
+- [Contribution Guidelines](CONTRIBUTING.md)
+- [AI Context](AGENTS.md)
+
+## Team 54
+
+- Quinton Gonzales
+- Lea Hajj
+- Tzu Chu Jih
+- Gracious Cunningham
+
+Oregon State University Senior Capstone Project
