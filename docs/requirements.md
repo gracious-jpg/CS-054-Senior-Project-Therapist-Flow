@@ -141,4 +141,4 @@ These questions will be reviewed with the project partner as development continu
 # References
 
 - [OSU Capstone Requirements Guide](https://capstone.alexulbrich.com/guides/requirements/)
-- [OSU Capstone Repo Checkpoints](https://capstone.alexulbrich.com/assignments/repo-checkpoints/)
+
