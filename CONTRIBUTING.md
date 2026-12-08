@@ -1,64 +1,68 @@
 # Contributing Guide
 
-How to set up, code, test, review, and release so contributions meet our Definition of Done.
+This document explains how our team develops, tests, and reviews changes to TherapistFlow.
 
-## Code of Conduct
+## Development Setup
 
-Reference the project/community behavior expectations and reporting process.
+Our project uses Python, FastAPI, SQLite, React, and Vite. To get started, clone the repository and follow the instructions in README.md to install dependencies and run the application locally.
 
-## Getting Started
+Passwords, API keys, and sensitive information should not be committed to GitHub.
 
-List prerequisites, setup steps, environment variables/secrets handling, and how to run the app locally.
+## Local Checks
 
-## Branching & Workflow
+Before submitting changes, contributors should run the application locally and test the functionality they worked on.
 
-Describe the workflow (e.g., trunk-based or GitFlow), default branch, branch naming, and when to rebase vs. merge.
+We selected uv and Ruff for Python, and ESLint and Prettier for the frontend.
 
-## Issues & Planning
+Proposed commands include:
 
-Explain how to file issues, required templates/labels, estimation, and triage/assignment practices.
+- `uv run ruff check .`
+- `uv run ruff format --check .`
+- `uv run pytest`
+- `npx eslint .`
+- `npx prettier . --check`
+- `npm run build`
 
-## Commit Messages
+Backend endpoints can also be tested using Swagger. The automated commands still need to be confirmed against our current repository configuration.
 
-State the convention (e.g., Conventional Commits), include examples, and how to reference issues.
+## Branches and Commits
 
-## Code Style, Linting & Formatting
+Each team member should create a separate branch for their work. Branch names should describe the feature, fix, or documentation being worked on.
 
-Name the formatter/linter, config file locations, and the exact commands to check/fix locally.
+Commit messages should clearly explain what was changed and why. Changes should not be committed directly to main.
 
-## Testing
+## Pull Requests and Reviews
 
-Define required test types, how to run tests, expected coverage thresholds, and when new/updated tests are mandatory.
+All changes should go through a pull request before being merged into main.
+
+Pull requests should explain what was changed and how it was tested. At least one team member must review the changes, and the quality manager must approve the work before merging.
+
+Any review comments or failed checks should be addressed before merging. The review timeframe and merge method still need to be confirmed by the team.
 
 ## Definition of Done
 
-A change must be compatible with our current program, reviewed by at least one team member, and include any needed documentation updates before it is merged. It also must pass formatting, lint, and security checks. Each requirement would have a CI job to enforce it. For any check that’s not built yet, our team would identify its owner, the sprint when it will be added, and how it will be checked manually. 
+A change is considered complete when:
 
-## Contribution Norm
+- It works with our current application.
+- The affected functionality has been tested.
+- Formatting, linting, and security checks pass.
+- Any necessary documentation is updated.
+- At least one team member has reviewed the change.
+- The quality manager has approved the work.
 
-Every team member should complete at least one piece of work in every Sprint. The overall workload should be distributed evenly. Coding, testing, designing, or documentation all count as contributions, and should be recorded in the team’s Githun. Work is accepted when it meets the Definition of Done and is approved by the quality manager.
+For checks that are not automated yet, the team must identify an owner, the sprint when the check will be added, and how it will be checked manually until then.
 
-## Pull Requests & Reviews
+## Where Other Work Lives
 
-Outline PR requirements (template, checklist, size limits), reviewer expectations, approval rules, and required status checks.
+Code and technical documentation are maintained in GitHub. Sprint notes, meeting notes, and other planning documents are maintained in our shared team workspace.
 
-## CI/CD
+Each team member is expected to complete at least one meaningful contribution per sprint. Contributions are recorded in sprint notes under Owned, Reviewed, and Shipped.
 
-Link to pipeline definitions, list mandatory jobs, how to view logs/re-run jobs, and what must pass before merge/release.
+The team still needs to confirm the approval process for non-code work.
 
-## Security & Secrets
+## Getting Help
 
-State how to report vulnerabilities, prohibited patterns (hard-coded secrets), dependency update policy, and scanning tools.
+Team members can ask questions or communicate blockers through Microsoft Teams or during team meetings. Technical issues can also be reported through GitHub issues.
 
-## Documentation Expectations
+If an issue cannot be resolved within the team, we can reach out to our teaching assistant. The expected response timeframe still needs to be confirmed.
 
-Specify what must be updated (README, docs/, API refs, CHANGELOG) and docstring/comment standards.
-
-## Release Process
-
-Describe versioning scheme, tagging, changelog generation, packaging/publishing steps, and rollback process.
-
-## Support & Contact
-
-Provide maintainer contact channel, expected response windows, and where to ask questions.
-Notification Center
